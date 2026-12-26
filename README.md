@@ -6,10 +6,23 @@ palette as the Hyprland bar, launcher, login screen and nvim panels, one cyan ac
 
 ## Install
 
+The config folder is a link to this repo, so `git pull` is the install. To set it up, clone the
+repo to `~/projects/ghostty`:
+
 ```sh
-mkdir -p ~/.config/ghostty
-cp config ~/.config/ghostty/config      # then reload: cmd+shift+,
+git clone git@github.com:NobodyOne04/ghostty.git ~/projects/ghostty
 ```
+
+Then link it. An existing `~/.config/ghostty` is moved aside to `.bak-…` first; if it's already
+linked, or the repo isn't there, nothing happens:
+
+```sh
+[ -f ~/projects/ghostty/config ] && [ ! -L ~/.config/ghostty ] && mkdir -p ~/.config/ghostty && mv ~/.config/ghostty ~/.config/ghostty.bak-$(date +%Y%m%d-%H%M%S) && ln -sn ~/projects/ghostty ~/.config/ghostty
+```
+
+Reload with `cmd+shift+,`, also after each pull.
+
+Undo: `rm ~/.config/ghostty` (only the link; no `-r`), then move the `.bak-…` folder back.
 
 A config in `~/Library/Application Support/com.mitchellh.ghostty/config` is loaded too and
 can override this one; keep it empty or remove it.
