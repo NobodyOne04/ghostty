@@ -14,10 +14,18 @@ and the shell integration makes ssh and prompts behave.
 - **Quick terminal**: `global:ctrl+grave_accent` toggles a drop-down terminal at the top
   (0.15 s animation); needs macOS accessibility permission for the global key.
 - **shift+enter** sends `ESC CR`, which TUIs such as Claude Code read as a newline.
-- **Shell integration**: `zsh`, features `no-cursor,sudo,title,ssh-env,ssh-terminfo`: the
+- **Shell integration**: `zsh`, features `no-cursor,sudo,no-title,ssh-env,ssh-terminfo`: the
   block cursor stays, `sudo` keeps terminfo, and ssh hosts without `xterm-ghostty` get a
-  working terminal (replaces an old `term = xterm-256color` hack).
-- **Notifications**: `notify-on-command-finish = unfocused` after 10 s.
+  working terminal (replaces an old `term = xterm-256color` hack). `no-title` because `title`
+  shows every command with its arguments. The zsh repo loads the integration again after
+  `exec zsh`; it stays off inside tmux.
+- **Closing**: `confirm-close-surface = true` asks only when a job is running, which it knows
+  from the shell integration.
+- **Notifications**: `notify-on-command-finish = unfocused` after 10 s, with
+  `notify-on-command-finish-action = no-bell,notify` (the default is only a bell). Not from
+  inside tmux, which doesn't pass the command marks on.
+- **Changed 2026-12-26**, approved by the owner: `title` became `no-title`; closing and the
+  notification action were added.
 
 ## Technologies and alternatives
 - Alternatives: both Options as Alt (loses typing symbols); Alt-based split keys (clash with
