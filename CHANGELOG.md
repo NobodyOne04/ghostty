@@ -8,6 +8,7 @@
 
 ### Changed
 - Scrollback is set as `scrollback-limit-bytes` and documented as 100 MB per tab or split, not 100M lines
+- ADR 0003 matches the config: private titles, close confirmation, desktop notifications
 
 ### Fixed
 - Tab titles no longer show commands and their arguments
