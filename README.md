@@ -14,6 +14,12 @@ cp config ~/.config/ghostty/config      # then reload: cmd+shift+,
 A config in `~/Library/Application Support/com.mitchellh.ghostty/config` is loaded too and
 can override this one; keep it empty or remove it.
 
+Shell integration and scrollback settings apply to new tabs and splits only: a tab open since
+before the change keeps its old ones, even after `reload` in zsh.
+
+`./status.sh` shows whether the installed config differs from this repo and whether another
+file overrides it. It changes nothing.
+
 ## What's in it
 
 - **Font**: JetBrains Mono 14 (Nerd Font symbols are built into Ghostty), ligatures off,
@@ -23,10 +29,12 @@ can override this one; keep it empty or remove it.
 - **Window**: tabs in the title bar, balanced padding, state saved between launches, new
   tabs and splits open in the current folder.
 - **Shell**: zsh integration with `ssh-env` / `ssh-terminfo` (remote hosts without
-  `xterm-ghostty` work), block cursor, 100M lines of scrollback.
+  `xterm-ghostty` work), block cursor, up to 100 MB of scrollback per
+  tab or split. Commands and their arguments stay out of the title.
 - **Input**: copy on select, left Option is Alt (for zsh, tmux and nvim Alt keys; the right
-  Option still types symbols), a notification when a command over 10 s finishes in a
-  background window.
+  Option still types symbols), a desktop notification when a command over 10 s
+  finishes in a background window (not from inside tmux).
+- **Closing**: a tab or split with a running job asks first.
 
 ## Keys
 

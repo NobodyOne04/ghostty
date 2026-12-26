@@ -5,10 +5,12 @@ Ghostty terminal config for macOS, archminimal look. One file: `config`.
 ## Commands
 - Install: `cp config ~/.config/ghostty/config` (a copy, not a link), reload with `cmd+shift+,`.
 - Check: `ghostty +validate-config --config-file=config` (needs Ghostty installed).
+- Installed copy vs repo: `./status.sh` (read-only).
 
 ## Layout
 - `config`: the whole config, grouped by `# ----` headers (font, colors, window, shell,
   cursor & input, quick terminal, keys).
+- `status.sh`: compares the installed config with `config`, lists overriding files.
 - `docs/adr/`: decision records (`.adr`), index in `docs/adr/README.md`.
 
 ## Conventions
