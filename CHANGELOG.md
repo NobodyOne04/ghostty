@@ -7,6 +7,7 @@
 - `status.sh`: shows if the installed config differs from the repo or is overridden
 
 ### Changed
+- Installed as a symlink: `~/.config/ghostty` points at this repo, so `git pull` is the install (ADR 0004)
 - Scrollback is set as `scrollback-limit-bytes` and documented as 100 MB per tab or split, not 100M lines
 - ADR 0003 matches the config: private titles, close confirmation, desktop notifications
 

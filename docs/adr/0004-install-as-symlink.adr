@@ -1,0 +1,33 @@
+# 0004. Install the config as a symlink to the repo
+
+- Status: Accepted
+- Date: 2026-12-26
+
+`~/.config/ghostty` becomes a symlink to `~/projects/ghostty`, as tmux and nvim already do, so
+a merged and pulled change is installed without a second step and copies can't drift apart.
+
+## Technical details
+- **Problem**: installing is a manual `cp`, and `~/.config/ghostty` is a second checkout of this
+  repo. Pulling `~/projects/ghostty` doesn't update it, and each copy leaves it dirty.
+- **Decision**: link the whole folder, with one line in the README and no script:
+  `[ -f ~/projects/ghostty/config ] && [ ! -L ~/.config/ghostty ] && mkdir -p ~/.config/ghostty && mv ~/.config/ghostty ~/.config/ghostty.bak-$(date +%Y%m%d-%H%M%S) && ln -sn ~/projects/ghostty ~/.config/ghostty`.
+  Already linked, or with no repo at that path, it does nothing; if the move fails, no link is made. The `mkdir -p` makes
+  the same line work on a new machine, where it leaves an empty backup folder.
+- **Undo**: `rm ~/.config/ghostty` (without `-r`, so it can't delete a real folder), then `mv`
+  the backup folder back.
+- **Migration**: the old checkout moves as a whole, so its `.git`, backups and local edits stay
+  together. Before it, check for unpushed commits and stashes. After it, reload with
+  `cmd+shift+,`. Deleting the backup folder is the owner's call.
+- **Check**: `status.sh` stays as it is. Through the link its comparison always passes; the
+  override check is still useful.
+- **Consequences**: one checkout, and `git pull` is the install. But the branch checked out in
+  `~/projects/ghostty` is what the next reload loads, so changes are made in a worktree. If the
+  repo moves, the link dangles and Ghostty loses these settings until it is made again.
+- **Docs to change with it**: README install steps, `CLAUDE.md`, and the Ghostty row in the
+  `dotfiles` skill (`claude` repo, its own PR).
+
+## Technologies and alternatives
+- Involved: a symlink; Ghostty 1.4.0 follows it.
+- Alternatives: keep copying and run `status.sh`: drift shows only when someone looks; link only
+  the `config` file: leaves the old checkout around it permanently dirty, and `git restore` there
+  replaces the link; a `link.sh` as in zsh and tmux: a script to maintain for one link.
